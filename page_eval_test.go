@@ -251,6 +251,32 @@ func TestPageIframeReload(t *testing.T) {
 	g.Has(*p.MustElement("iframe").MustAttribute("src"), "click.html")
 }
 
+func TestPageIframeRemovedBeforeEval(t *testing.T) {
+	g := setup(t)
+
+	p := g.page.MustNavigate(g.srcFile("./fixtures/click-iframe.html"))
+	frame := p.MustElement("iframe").MustFrame()
+
+	p.MustEval(`() => document.querySelector('iframe').remove()`)
+
+	_, err := frame.Elements("button")
+	g.Is(err, &rod.NoContentDocumentError{})
+	g.Has(err.Error(), "element has no content document:")
+}
+
+func TestPageIframeRemovedAfterEval(t *testing.T) {
+	g := setup(t)
+
+	p := g.page.MustNavigate(g.srcFile("./fixtures/click-iframe.html"))
+	frame := p.MustElement("iframe").MustFrame()
+	g.Eq(frame.MustElement("button").MustText(), "click me")
+
+	p.MustEval(`() => document.querySelector('iframe').remove()`)
+
+	_, err := frame.Elements("button")
+	g.Is(err, &rod.NoContentDocumentError{})
+}
+
 func TestPageObjCrossNavigation(t *testing.T) {
 	g := setup(t)
 

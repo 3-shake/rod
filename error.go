@@ -191,3 +191,20 @@ func (e *NoShadowRootError) Error() string {
 
 // Is interface.
 func (e *NoShadowRootError) Is(err error) bool { _, ok := err.(*NoShadowRootError); return ok }
+
+// NoContentDocumentError error. The iframe or frame element has no content
+// document, such as when it has been removed from the DOM.
+type NoContentDocumentError struct {
+	*Element
+}
+
+// Error ...
+func (e *NoContentDocumentError) Error() string {
+	return fmt.Sprintf("element has no content document: %s", e.String())
+}
+
+// Is interface.
+func (e *NoContentDocumentError) Is(err error) bool {
+	_, ok := err.(*NoContentDocumentError)
+	return ok
+}

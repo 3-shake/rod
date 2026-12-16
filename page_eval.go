@@ -353,6 +353,9 @@ func (p *Page) getJSCtxID() (proto.RuntimeRemoteObjectID, error) {
 	if err != nil {
 		return "", err
 	}
+	if node.ContentDocument == nil {
+		return "", &NoContentDocumentError{p.element}
+	}
 
 	obj, err := proto.DOMResolveNode{BackendNodeID: node.ContentDocument.BackendNodeID}.Call(p)
 	if err != nil {
